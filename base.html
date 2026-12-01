@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}CloudPlay{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">C</span><span>CLOUD<span class="brand-light">PLAY</span></span></a>
+    <nav>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('dashboard') }}">ライブラリ</a>
+        <form class="inline" method="post" action="{{ url_for('logout') }}"><button class="nav-button">ログアウト</button></form>
+      {% else %}
+        <a href="{{ url_for('login') }}">ログイン</a>
+        <a class="nav-cta" href="{{ url_for('register') }}">無料ではじめる</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="page">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}<div class="messages">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer><span>© 2026 CLOUDPLAY</span><span>YOUR GAMES. YOUR RULES.</span></footer>
+</body>
+</html>

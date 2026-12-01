@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}CloudPlay — Cloud Gaming{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="pulse"></span> YOUR PERSONAL CLOUD GAMING SPACE</div>
+    <h1>PLAY BEYOND<br><span>LIMITS.</span></h1>
+    <p class="hero-text">お気に入りのゲームを、あなたのクラウド環境から。広告なし・アプリ独自のプレイ時間制限なしのゲームプラットフォーム。</p>
+    <div class="hero-actions"><a class="button primary" href="{{ url_for('register') }}">無料ではじめる <span>↗</span></a><a class="button ghost" href="#library">ゲームを見る</a></div>
+    <div class="hero-stats"><div><strong>NO ADS</strong><small>広告なし</small></div><div><strong>YOUR RULES</strong><small>自由な利用設定</small></div><div><strong>CLOUD</strong><small>リモート配信対応設計</small></div></div>
+  </div>
+  <div class="hero-visual">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="console-card">
+      <div class="console-top"><span class="live-dot"></span> CLOUD SESSION <span class="console-dots">•••</span></div>
+      <div class="game-art art-arena"><div class="art-glow"></div><span class="art-label">PIXEL<br>ARENA</span><span class="art-symbol">✦</span></div>
+      <div class="console-bottom"><div><small>READY TO PLAY</small><strong>Pixel Arena</strong></div><span class="play-icon">▶</span></div>
+    </div>
+    <div class="floating-chip chip-top">✦ <b>AD FREE</b></div><div class="floating-chip chip-bottom"><span class="live-dot"></span> CLOUD READY</div>
+  </div>
+</section>
+<section class="section" id="library">
+  <div class="section-heading"><div><div class="eyebrow">DISCOVER YOUR NEXT GAME</div><h2>GAME LIBRARY</h2></div><span class="section-count">04 TITLES</span></div>
+  <div class="game-grid">
+    {% for game in games %}
+    <article class="game-card">
+      <div class="game-art art-{{ game.art }}"><span class="game-tag">{{ game.tag }}</span><span class="art-label">{{ game.name }}</span><span class="art-symbol">✦</span></div>
+      <div class="game-info"><div><h3>{{ game.name }}</h3><p>{{ game.genre }} · {{ game.description }}</p></div><span class="card-arrow">↗</span></div>
+    </article>
+    {% endfor %}
+  </div>
+  <div class="notice"><span>ⓘ</span><p>このライブラリはデモ表示です。実際にゲームを配信するには、所有するゲームをインストールしたゲームホストと映像配信エージェントの接続が必要です。</p></div>
+</section>
+{% endblock %}

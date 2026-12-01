@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ 'アカウント作成' if mode == 'register' else 'ログイン' }} — CloudPlay{% endblock %}
+{% block content %}
+<section class="auth-wrap">
+  <div class="auth-card">
+    <div class="eyebrow">CLOUDPLAY ACCOUNT</div>
+    <h1>{{ 'CREATE ACCOUNT' if mode == 'register' else 'WELCOME BACK' }}</h1>
+    <p>{{ 'アカウントを作成してゲームライブラリへ。' if mode == 'register' else 'CloudPlayにログインしてください。' }}</p>
+    <form method="post" class="auth-form">
+      <label>ユーザー名<input name="username" minlength="3" maxlength="24" required autocomplete="username" placeholder="yourname"></label>
+      <label>パスワード<input name="password" type="password" minlength="8" required autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" placeholder="8文字以上"></label>
+      <button class="button primary full" type="submit">{{ 'アカウントを作成' if mode == 'register' else 'ログイン' }} <span>↗</span></button>
+    </form>
+    <div class="auth-switch">{% if mode == 'register' %}すでにアカウントがある？ <a href="{{ url_for('login') }}">ログイン</a>{% else %}アカウントをお持ちでない？ <a href="{{ url_for('register') }}">新規登録</a>{% endif %}</div>
+  </div>
+</section>
+{% endblock %}

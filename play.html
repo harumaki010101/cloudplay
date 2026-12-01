@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ game.name }} — CloudPlay{% endblock %}
+{% block content %}
+<div class="player-head"><a href="{{ url_for('dashboard') }}" class="back-link">← ライブラリに戻る</a><div class="status-pill"><span class="live-dot"></span> SESSION CREATED</div></div>
+<section class="player-layout">
+  <div class="stream-frame">
+    <div class="stream-top"><span>{{ game.name }}</span><span class="stream-state" id="streamState">HOST NOT CONNECTED</span></div>
+    <div class="stream-placeholder">
+      <div class="stream-orb">▶</div>
+      <h2>YOUR CLOUD SESSION</h2>
+      <p id="streamMessage">ゲームホストが接続されると、ここにリアルタイム映像が表示されます。</p>
+      <div class="connection-line"><span></span><span></span><span></span><span></span><span></span></div>
+      <small>WAITING FOR GAME HOST</small>
+    </div>
+    <div class="stream-controls"><span>● LIVE SESSION</span><span>VIDEO STREAM · WEBRTC INTEGRATION REQUIRED</span></div>
+  </div>
+  <aside class="player-sidebar">
+    <div class="eyebrow">NOW PLAYING</div><h2>{{ game.name }}</h2><p>{{ game.description }}</p>
+    <div class="setting-row"><span>画質設定</span><select id="quality"><option>自動</option><option>HD 720p</option><option>Full HD 1080p</option></select></div>
+    <div class="setting-row"><span>音声</span><span class="green-text">有効（配信接続後）</span></div>
+    <div class="host-box"><span class="live-dot"></span><div><b>ゲームホスト</b><small>未接続</small></div></div>
+    <button class="button ghost full" onclick="checkStatus()">接続状態を確認</button>
+  </aside>
+</section>
+<script>
+async function checkStatus() {
+  const state = document.getElementById('streamState');
+  const msg = document.getElementById('streamMessage');
+  try {
+    const r = await fetch('/api/status');
+    const data = await r.json();
+    state.textContent = data.streaming === 'host_not_configured' ? 'HOST NOT CONNECTED' : 'ONLINE';
+    msg.textContent = data.message;
+  } catch(e) { msg.textContent = '接続状態を取得できませんでした。'; }
+}
+</script>
+{% endblock %}

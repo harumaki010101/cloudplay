@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}ライブラリ — CloudPlay{% endblock %}
+{% block content %}
+<section class="dashboard-head"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><h1>WELCOME, <span>{{ username|upper }}</span></h1><p>今日は何をプレイしますか？</p></div><div class="status-pill"><span class="live-dot"></span> PLATFORM ONLINE</div></section>
+<section class="section">
+  <div class="section-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h2>GAME LIBRARY</h2></div><span class="section-count">{{ games|length }} TITLES</span></div>
+  <div class="game-grid">
+    {% for game in games %}
+    <article class="game-card">
+      <a class="game-link" href="{{ url_for('play', game_id=game.id) }}">
+        <div class="game-art art-{{ game.art }}"><span class="game-tag">{{ game.tag }}</span><span class="art-label">{{ game.name }}</span><span class="art-symbol">✦</span><span class="launch-overlay">▶ LAUNCH GAME</span></div>
+        <div class="game-info"><div><h3>{{ game.name }}</h3><p>{{ game.genre }}</p></div><span class="card-arrow">↗</span></div>
+      </a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+<section class="settings-strip"><div><div class="eyebrow">YOUR EXPERIENCE</div><h3>広告なし・アプリ独自の時間制限なし</h3><p>CloudPlay側ではプレイ時間を制限しません。ゲームホストや通信環境の稼働状況は別途適用されます。</p></div><span class="unlimited-mark">∞</span></section>
+{% endblock %}
